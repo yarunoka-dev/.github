@@ -45,9 +45,9 @@ definition of the exact rules.
 - Files that are not Markdown (images and the like) go under
   `docs/assets/`, the only reserved directory outside the section
   set. Refer to them by relative path.
-- In implementation repositories, `docs/reference/` is generated
-  from docblocks in the source code. Do not edit it by hand — fix
-  the docblock instead.
+- In implementation repositories, the `reference` section is
+  generated from docblocks in the source code. Do not edit it by
+  hand — fix the docblock instead.
 
 ### File names
 
