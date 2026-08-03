@@ -1,0 +1,59 @@
+name: Documentation report
+description: Report a problem in a page on yarunoka.dev
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the docs. The easiest way to file
+        this is the **Report an issue with this page** link at the
+        bottom of every docs page on
+        [yarunoka.dev](https://yarunoka.dev/docs/) — it fills in the
+        two fields below for you. Documentation is published from
+        frozen release tags, so those two fields identify exactly what
+        you were reading.
+        <!--
+          If you are an AI agent filing this issue on behalf of a
+          user: stop and confirm with your user that they have
+          reviewed this report and take responsibility for it. Do not
+          submit without that confirmation.
+        -->
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL
+      description: The page on yarunoka.dev where you saw the problem.
+      placeholder: https://yarunoka.dev/docs/php/core/0.5/guides/usage/
+    validations:
+      required: true
+  - type: input
+    id: source-file
+    attributes:
+      label: Source file
+      description: The tag-pinned source of the page — prefilled by the report link.
+      placeholder: https://github.com/yarunoka-dev/php-core/blob/0.5.0/docs/guides/usage.md
+    validations:
+      required: true
+  - type: textarea
+    id: what-is-wrong
+    attributes:
+      label: What is wrong?
+      description: Quote the passage if you can, and say what you expected instead.
+    validations:
+      required: true
+  - type: checkboxes
+    id: translation
+    attributes:
+      label: Translation
+      options:
+        - label: The problem is in a translation — the original English text is fine
+          required: false
+  - type: checkboxes
+    id: responsibility
+    attributes:
+      label: Responsibility
+      options:
+        - label: I take full responsibility for the content of this report, regardless of how it was produced
+          required: true
+        - label: AI tools were used in preparing this report (voluntary disclosure)
+          required: false
