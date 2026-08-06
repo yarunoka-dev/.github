@@ -1,0 +1,26 @@
+name: docs-check
+description: >-
+  Validates the repository's docs/ against the docs convention (top-level
+  vocabulary, file names, frontmatter). This is the CI-side second layer of
+  the two-layer validation; the website's ingest checks are the first and
+  authoritative layer, and the validator modules here are verbatim copies of
+  its implementation — sync them when the master changes.
+inputs:
+  vocabulary:
+    description: >-
+      Comma-separated top-level vocabulary allowed for this repository
+      (e.g. "concepts,guides,reference").
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install the YAML parser
+      # Pinned to the exact version the website validates with, so the two
+      # layers cannot disagree about what parses. No lockfile here, so the
+      # exact pin is the integrity line.
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm install --no-save --no-audit --no-fund yaml@2.9.0
+    - name: Check docs/ against the convention
+      shell: bash
+      run: node "${{ github.action_path }}/check-docs.mjs" docs --vocabulary "${{ inputs.vocabulary }}"
