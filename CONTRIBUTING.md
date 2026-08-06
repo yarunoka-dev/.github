@@ -45,6 +45,11 @@ definition of the exact rules.
 - Files that are not Markdown (images and the like) go under
   `docs/assets/`, the only reserved directory outside the section
   set. Refer to them by relative path.
+- A Markdown file whose name starts with an underscore
+  (`_get-started.md`) is an embed fragment, not a page: the site
+  inlines it elsewhere — the top page's Get started section — and it
+  gets no URL, no sidebar entry, and no frontmatter. Fragments live
+  at the top level of `docs/` only.
 - In implementation repositories, the `reference` section is
   generated from docblocks in the source code. Do not edit it by
   hand — fix the docblock instead.
