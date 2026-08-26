@@ -4,7 +4,7 @@ labels: ["documentation"]
 body:
   - type: markdown
     attributes:
-      value: |
+      value: >-
         Thanks for helping improve the docs. The easiest way to file
         this is the **Report an issue with this page** link at the
         bottom of every docs page on

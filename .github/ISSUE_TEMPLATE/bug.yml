@@ -4,7 +4,7 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: |
+      value: >-
         Thanks for the report. Please never describe security
         vulnerabilities here — follow the
         [security policy](https://github.com/yarunoka-dev/.github/blob/main/SECURITY.md)
