@@ -4,7 +4,7 @@ labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
-      value: |
+      value: >-
         The DSL itself is defined by the
         [spec repository](https://github.com/yarunoka-dev/spec) —
         propose changes to the language there. Implementation
